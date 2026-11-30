@@ -15,18 +15,54 @@ Projet de formation IT4Net / EmploiLausanne (Ryan Cardamone) : conteneurisation 
 
 Les identifiants ne sont jamais dans le dépôt : fichier `.env` local (Compose), Secret `db-secret` (Kubernetes) et secrets GitHub (pipeline).
 
+## Prérequis
+
+Poste Windows 10/11 64 bits avec la virtualisation activée (BIOS/UEFI) et 8 Go de RAM minimum (16 Go conseillés pour Kubernetes).
+
+Installation (PowerShell, terminal **non administrateur**) :
+
+```
+wsl --install                      # terminal administrateur, puis redémarrer
+winget install Docker.DockerDesktop
+winget install Git.Git
+winget install Kubernetes.kubectl
+winget install Kubernetes.minikube
+winget install Helm.Helm
+```
+
+Vérification : `docker version`, `git --version`, `kubectl version --client`, `minikube version`, `helm version`.
+
+Récupération du projet :
+
+```
+git clone https://github.com/StaringLow-art/Projet-conteneurs.git
+cd Projet-conteneurs
+```
+
 ## Docker Compose
+
+Créer un fichier `.env` (non versionné) à côté de `docker-compose.yml` :
+
+```
+POSTGRES_USER=<utilisateur>
+POSTGRES_PASSWORD=<mot-de-passe>
+POSTGRES_DB=conteneurs
+```
+
+Puis :
 
 ```
 docker compose up -d --build
 ```
 
-Le fichier `.env` (non versionné) doit contenir `POSTGRES_USER`, `POSTGRES_PASSWORD` et `POSTGRES_DB`.
+Site : http://localhost:8080 / Adminer : http://localhost:8083 (serveur : `projet-conteneurs-db`).
 
 ## Kubernetes (Minikube)
 
 ```
-minikube start
+minikube start --driver=docker --cpus=2 --memory=4096 --disk-size=20g
+minikube addons enable ingress
+minikube addons enable metrics-server
 kubectl create namespace conteneurs
 kubectl config set-context --current --namespace=conteneurs
 kubectl create secret generic db-secret --from-literal=POSTGRES_USER=<utilisateur> --from-literal=POSTGRES_PASSWORD=<mot-de-passe>
@@ -34,7 +70,13 @@ kubectl apply -f k8s/
 helm install projet-conteneurs ./helm/projet-conteneurs
 ```
 
-Accès : `minikube tunnel` (terminal administrateur) et `127.0.0.1 conteneurs.local` dans le fichier hosts, puis http://conteneurs.local.
+Accès au site :
+
+1. Ajouter la ligne `127.0.0.1 conteneurs.local` au fichier `C:\Windows\System32\drivers\etc\hosts` (éditeur ouvert en administrateur).
+2. Lancer `minikube tunnel` dans un terminal administrateur et le laisser ouvert.
+3. Ouvrir http://conteneurs.local.
+
+Vérification : `kubectl get pods,svc,ingress,hpa`.
 
 ## Nouvelle version
 
