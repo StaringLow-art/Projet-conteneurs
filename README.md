@@ -1,6 +1,6 @@
 # Projet Conteneurs
 
-Projet de formation IT4Net / EmploiLausanne (Ryan Cardamone) : conteneurisation d'un site web, de Docker jusqu'au déploiement sur Kubernetes avec un pipeline CI/CD.
+Projet de formation IT4Net / EmploiLausanne : conteneurisation d'un site web, de Docker jusqu'au déploiement sur Kubernetes avec un pipeline CI/CD.
 
 ## Contenu
 
