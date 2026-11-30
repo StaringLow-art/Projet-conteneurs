@@ -1,0 +1,5 @@
+apiVersion: v2
+name: projet-conteneurs
+description: Application web du projet Conteneurs (IT4Net)
+version: 0.1.0
+appVersion: "1.3"

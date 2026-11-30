@@ -1,0 +1,23 @@
+# Git
+.git
+.gitignore
+
+# Fichiers de déploiement (modules 2 à 4)
+docker-compose.yml
+k8s/
+helm/
+.github/
+
+# Fichiers Docker
+Dockerfile
+.dockerignore
+
+# Secrets
+.env
+*.env
+
+# Éditeur et système
+.vscode/
+Thumbs.db
+desktop.ini
+README.md

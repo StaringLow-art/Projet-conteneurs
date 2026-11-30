@@ -1,0 +1,9 @@
+# Secrets
+.env
+*.env
+kubeconfig*
+
+# Éditeur et système
+.vscode/
+Thumbs.db
+desktop.ini
