@@ -57,6 +57,14 @@ docker compose up -d --build
 
 Site : http://localhost:8080 / Adminer : http://localhost:8083 (serveur : `projet-conteneurs-db`).
 
+Une fois les tests terminés, arrêter l’application avant de passer à Kubernetes (les conteneurs et les données sont conservés, relance avec `docker compose start`) :
+
+```
+docker compose stop
+```
+
+Docker Compose et Kubernetes sont deux façons indépendantes de faire tourner la même application, chacune avec sa propre base de données.
+
 ## Kubernetes (Minikube)
 
 ```
