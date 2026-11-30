@@ -1,7 +1,7 @@
 web:
   image:
     repository: staringlow/projet-conteneurs
-    tag: "1.4"
+    tag: "1.5"
   resources:
     requests:
       cpu: 20m

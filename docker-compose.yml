@@ -4,7 +4,7 @@ services:
   web:
     container_name: projet-conteneurs
     build: .
-    image: staringlow/projet-conteneurs:1.4
+    image: staringlow/projet-conteneurs:1.5
     ports:
       - "8080:80"
     networks:
