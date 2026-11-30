@@ -14,7 +14,7 @@ jobs:
 
       - name: Calculer le tag de l'image
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: staringlow/projet-conteneurs
           tags: type=match,pattern=v(.*),group=1
