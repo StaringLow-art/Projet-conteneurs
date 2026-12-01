@@ -6,7 +6,7 @@ services:
     build: .
     image: staringlow/projet-conteneurs:1.5
     ports:
-      - "8080:80"
+      - "8080:8080"
     networks:
       - conteneurs-net
 
@@ -26,7 +26,7 @@ services:
     container_name: projet-conteneurs-adminer
     image: adminer:6.3.0-standalone
     ports:
-      - "8083:8080"
+      - "127.0.0.1:8083:8080"
     networks:
       - conteneurs-net
     depends_on:
