@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet conteneurs - Projet</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<main>
+    <h1 class="h1-center">Projet de conteneurisation via Docker et Kubernetes</h1>
+
+
+    <!-- Sommaire de la page de présentation -->
+    <nav class="sommaire">
+        <a href="#resume">Résumé</a>
+        <a href="#m1">M1 - Docker / Conteneurisation</a>
+        <a href="#m2">M2 - Docker compose / Applications multi-conteneurs</a>
+        <a href="#m3">M3 - Kubernetes / Orchestration</a>
+        <a href="#m4">M4 - CI/CD</a>
+    </nav>
+
+
+    <!-- Explication générale -->
+    <section class="section_2" id="resume">
+        <span class="etape">Résumé</span>
+        <h2>Résumé du projet</h2>
+        <p>Ce projet, qui est réalisé chez IT4Net en collaboration avec EmploiLausanne, m'a permis de revoir les principes de la conteneurisation. Il suit des étapes : un petit site web, conteneurisé avec Docker, puis accompagné d'une base de données, orchestré avec Kubernetes, et enfin publié automatiquement grâce à un pipeline CI/CD.</p>
+        <div class="chiffres">
+            <div><strong>4</strong><span>modules</span></div>
+            <div><strong>52h</strong><span>prévues</span></div>
+            <div><strong>__VERSION__</strong><span>version actuelle</span></div>
+        </div>
+        <p>Tout est réalisé sur un seul poste Windows 11, avec Docker Desktop (WSL 2) et un cluster de test Minikube.</p>
+    </section>
+
+
+    <!-- Module 1 -->
+    <section class="section_2" id="m1">
+        <span class="etape">Module 1</span>
+        <h2>M1 - Docker / Conteneurisation</h2>
+        <p>Création d'une image personnalisée à partir d'un <code>Dockerfile</code> basé sur nginx, puis gestion complète des conteneurs.</p>
+        <ul>
+            <li>Construction et versionnement d'images (1.0, 1.1, 1.2, etc.).</li>
+            <li>Lancement, logs, accès au shell et suppression des conteneurs.</li>
+            <li>Volumes : bind mount pour le développement, volume nommé pour les données.</li>
+            <li>Réseau personnalisé <code>conteneurs-net</code> avec DNS interne.</li>
+            <li>Découverte de Docker Swarm et d'un registry local.</li>
+        </ul>
+        <p class="resultat">Résultat : une image du site, légère et reproductible.</p>
+
+    </section>
+
+
+    <!-- Module 2 -->
+    <section class="section_2" id="m2">
+        <span class="etape">Module 2</span>
+        <h2>M2 - Docker Compose / Applications multi-conteneurs</h2>
+        <p>Toute l'application est décrite dans un seul fichier <code>docker-compose.yml</code> et démarre avec une seule commande.</p>
+        <ul>
+            <li>Site web nginx, accessible sur le port 8080.</li>
+            <li>Base de données PostgreSQL, avec un volume pour conserver les données.</li>
+            <li>Adminer pour gérer la base depuis le navigateur (port 8083).</li>
+            <li>Identifiants stockés dans un fichier <code>.env</code>, jamais publié.</li>
+        </ul>
+        <p class="resultat">Résultat : une application complète lancée avec <code>docker compose up</code>.</p>
+    </section>
+
+
+    <!-- Module 3 -->
+    <section class="section_2" id="m3">
+        <span class="etape">Module 3</span>
+        <h2>M3 - Kubernetes / Orchestration</h2>
+        <p>Déploiement de l'application sur un cluster Kubernetes de test avec Minikube.</p>
+        <ul>
+            <li>Pods, Deployments, Services et Ingress (accès par <code>conteneurs.local</code>).</li>
+            <li>ConfigMap et Secret pour la configuration de la base.</li>
+            <li>Stockage persistant avec un StatefulSet pour PostgreSQL.</li>
+            <li>Namespace dédié et droits limités avec le RBAC.</li>
+            <li>Déploiement avec un chart Helm, mises à jour et retours arrière.</li>
+            <li>Mise à l'échelle automatique (HPA) de 2 à 6 Pods selon la charge.</li>
+        </ul>
+        <p class="resultat">Résultat : un site qui se répare et s'adapte tout seul à la charge.</p>
+    </section>
+
+    <!-- Module 4 -->
+    <section class="section_2" id="m4">
+        <span class="etape">Module 4</span>
+        <h2>M4 - Registre d'images et CI/CD</h2>
+        <p>Publication de l'image et automatisation de sa construction.</p>
+        <ul>
+            <li>Image publiée sur Docker Hub : <code>staringlow/projet-conteneurs</code>.</li>
+            <li>Code source versionné sur GitHub, sans aucun secret.</li>
+            <li>Pipeline GitHub Actions : chaque tag <code>v*</code> construit et publie une nouvelle version.</li>
+            <li>Déploiement de la nouvelle version sur le cluster avec <code>helm upgrade</code>.</li>
+            <li>Sécurité du dépôt : Dependabot, analyse du code et des secrets.</li>
+        </ul>
+        <p class="resultat">Résultat : une nouvelle version en ligne en quelques minutes, à partir d’un simple tag Git.</p>
+    </section>
+
+    <p class="h1-center"><a class="button" href="#">Retour en haut</a></p>
+</main>
+
+<!-- Pied de page -->
+<footer class="pied">
+    <p>© 2026 StaringLow-art - Projet de formation IT4Net / EmploiLausanne</p>
+    <p>
+        <a href="https://github.com/StaringLow-art/Projet-conteneurs">GitHub</a> ·
+        <a href="https://hub.docker.com/r/staringlow/projet-conteneurs">Docker Hub</a>
+    </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;          /* padding inclus dans la largeur */
+}
+
+html {
+  scroll-behavior: smooth;         /* défilement doux vers les sections */
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f6f9;
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+}
+
+main {
+  padding: 0 16px;
+}
+
+h1 {
+  color: #da0808;
+}
+
+.h1-center {
+  text-align: center;
+}
+
+h2 {
+  color: #da0808;
+  margin-top: 4px;
+}
+
+code {
+  background: #f3f6f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ===== Sections ===== */
+.section_1 {
+  max-width: 500px;
+  margin: 60px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.section_2 {
+  max-width: 800px;
+  margin: 40px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 6px;
+  border-left: 5px solid #da0808;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  scroll-margin-top: 20px;         /* espace au-dessus quand on saute à la section */
+}
+
+.section_2 ul {
+  padding-left: 20px;
+}
+
+.section_2 li {
+  margin-bottom: 6px;
+}
+
+/* Étiquette au-dessus des titres (ex. « Module 1 · 14h ») */
+.etape {
+  display: inline-block;
+  background: #fde8e8;
+  color: #da0808;
+  font-size: 0.8em;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.resultat {
+  background: #f3f6f9;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-weight: bold;
+}
+
+.petit {
+  font-size: 0.9em;
+  color: #666;
+}
+
+/* ===== Sommaire ===== */
+.sommaire {
+  display: flex;
+  flex-wrap: wrap;                 /* passe à la ligne sur petit écran */
+  justify-content: center;
+  gap: 10px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sommaire a {
+  background: white;
+  color: #da0808;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #da0808;
+  transition-duration: 0.3s;
+}
+
+.sommaire a:hover {
+  background: #da0808;
+  color: white;
+}
+
+/* ===== Chiffres clés ===== */
+.chiffres {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.chiffres div {
+  flex: 1;                         /* les 3 cases ont la même largeur */
+  text-align: center;
+  background: #f3f6f9;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.chiffres strong {
+  display: block;
+  color: #da0808;
+  font-size: 1.8em;
+}
+
+.chiffres span {
+  font-size: 0.9em;
+  color: #666;
+}
+
+/* ===== Bouton ===== */
+.button {
+  display: inline-block;
+  border: 2px solid #da0808;
+  background: #da0808;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 4px;
+  text-align: center;
+  text-decoration: none;
+  transition-duration: 0.4s;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: white;
+  color: #da0808;
+}
+
+/* ===== Pied de page ===== */
+.pied {
+  text-align: center;
+  font-size: 0.85em;
+  color: #666;
+  padding: 24px 16px;
+  margin-top: 40px;
+  border-top: 1px solid #dde3e8;
+}
+
+.pied a {
+  color: #da0808;
+}
+
+/* ===== Mobile (écrans de moins de 600 px) ===== */
+@media (max-width: 600px) {
+  .chiffres {
+    flex-direction: column;        /* les cases s'empilent */
+  }
+}

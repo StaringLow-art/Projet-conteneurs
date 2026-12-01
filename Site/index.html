@@ -1,11 +1,33 @@
 <!DOCTYPE html>
 <html lang="fr">
+
+<!-- Entête de la première page du site web -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projet-Conteneurs</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet conteneurs - Accueil</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
+<!-- Corps de la page d'accueil -->
 <body>
-    <h1>Bienvenue dans mon projet conteneurs !!!</h1>
+
+<main>
+  <!-- Section d'accueil avec un résumé du projet -->
+  <section class="section_1">
+    <h1>Bienvenue !</h1>
+    <p>Ce site présente mon projet de conteneurisation, de la création d'une simple image Docker jusqu'au déploiement automatisé sur un cluster Kubernetes.</p>
+    <p class="petit">Le site tourne dans un conteneur nginx, déployé avec Docker Compose et Kubernetes.</p>
+    <p class="petit">Cliquez pour en voir plus :</p>    
+    <button class="button" type="button" onclick="location.href='projet.html'">Voir plus</button>
+    <button class="button" type="button" onclick="window.close(); location.href='about:blank'">Voir moins</button>
+  </section>
+</main>
+
+<!-- Pied de page -->
+<footer class="pied">
+  <p>© 2026 StaringLow-art - Projet de formation IT4Net / EmploiLausanne</p>
+</footer>
+
 </body>
 </html>
