@@ -91,3 +91,54 @@ Vérification : `kubectl get pods,svc,ingress,hpa`.
 1. Modifier le site, puis commit et push.
 2. `git tag v<version>` puis `git push origin v<version>` : le pipeline publie `staringlow/projet-conteneurs:<version>`.
 3. Mettre à jour `web.image.tag` dans `helm/projet-conteneurs/values.yaml`, puis `helm upgrade projet-conteneurs ./helm/projet-conteneurs`.
+
+
+## Désinstallation complète
+
+⚠️ Supprime aussi toutes les données de la base (Compose et Kubernetes).
+
+Suppression de tout **Docker Compose**, depuis le dossier du projet :
+
+```
+docker compose down -v --rmi all
+```
+
+Suppression du cluster **Kubernetes** :
+
+```
+minikube delete --all --purge
+```
+
+Nettoyage complet de **Docker** (images nginx, postgres, adminer, registry, alpine, etc.).
+⚠️ Supprime **toutes** les images et tous les volumes inutilisés du poste, pas seulement ceux du projet :
+
+```
+docker system prune -a --volumes
+```
+
+Désinstallation de toutes les installations effectuées pour le projet (Git est facultatif s'il sert à autre chose) :
+
+```
+winget uninstall Helm.Helm
+winget uninstall Kubernetes.minikube
+winget uninstall Kubernetes.kubectl
+winget uninstall Git.Git
+winget uninstall Docker.DockerDesktop
+```
+
+Suppression de la distribution **WSL** de Docker Desktop, si elle est encore présente, puis de **WSL** (terminal administrateur) :
+
+```
+wsl -l -v                           # Contrôle : docker-desktop est-il encore là ?
+wsl --unregister docker-desktop     # seulement si elle apparaît encore
+wsl --uninstall
+```
+
+Pour terminer :
+
+1. Retirer la ligne `127.0.0.1 conteneurs.local` du fichier `C:\Windows\System32\drivers\etc\hosts`.
+2. Décocher « Sous-système Windows pour Linux » et « Plateforme de machine virtuelle » (`Windows + R`, puis `optionalfeatures`).
+3. Supprimer les dossiers `.kube`, `.minikube` et `.docker` du profil utilisateur.
+4. Supprimer le dossier complet du projet, puis redémarrer.
+
+À présent, votre poste de travail est similaire à celui où le projet n'avait pas été mis en place.
